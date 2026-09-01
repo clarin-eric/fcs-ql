@@ -22,6 +22,12 @@ package eu.clarin.sru.fcs.qlparser.lex;
 public class Subquery extends QueryNode {
     private final boolean inParentheses;
 
+    /**
+     * Constructor.
+     * 
+     * @param child         the inner child.
+     * @param inParentheses is this query node in parentheses.
+     */
     Subquery(QueryNode child, boolean inParentheses) {
         super(QueryNodeType.SUBQUERY, child);
         this.inParentheses = inParentheses;

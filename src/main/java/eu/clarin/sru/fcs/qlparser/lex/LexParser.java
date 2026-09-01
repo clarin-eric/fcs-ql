@@ -18,8 +18,8 @@ public class LexParser extends Parser {
 		new PredictionContextCache();
 	public static final int
 		L_PAREN=1, R_PAREN=2, EQUAL=3, GREATER=4, LESSER=5, GREATER_EQUAL=6, LESSER_EQUAL=7, 
-		NOT_EQUAL=8, EQUAL_EQUAL=9, SLASH=10, AND=11, OR=12, NOT=13, DOT=14, QUOTED_STRING=15, 
-		SIMPLE_STRING=16, WS=17;
+		NOT_EQUAL=8, EQUAL_EQUAL=9, SLASH=10, AND=11, OR=12, NOT=13, PROX=14, 
+		DOT=15, QUOTED_STRING=16, SIMPLE_STRING=17, WS=18;
 	public static final int
 		RULE_query = 0, RULE_boolean_query = 1, RULE_subquery = 2, RULE_search_clause = 3, 
 		RULE_search_term = 4, RULE_index = 5, RULE_relation_modified = 6, RULE_relation = 7, 
@@ -40,7 +40,7 @@ public class LexParser extends Parser {
 	private static String[] makeLiteralNames() {
 		return new String[] {
 			null, "'('", "')'", "'='", "'>'", "'<'", "'>='", "'<='", "'<>'", "'=='", 
-			"'/'", null, null, null, "'.'"
+			"'/'", null, null, null, null, "'.'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -48,7 +48,7 @@ public class LexParser extends Parser {
 		return new String[] {
 			null, "L_PAREN", "R_PAREN", "EQUAL", "GREATER", "LESSER", "GREATER_EQUAL", 
 			"LESSER_EQUAL", "NOT_EQUAL", "EQUAL_EQUAL", "SLASH", "AND", "OR", "NOT", 
-			"DOT", "QUOTED_STRING", "SIMPLE_STRING", "WS"
+			"PROX", "DOT", "QUOTED_STRING", "SIMPLE_STRING", "WS"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -195,7 +195,7 @@ public class LexParser extends Parser {
 			setState(49);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 14336L) != 0)) {
+			while (_la==AND || _la==OR) {
 				{
 				{
 				setState(44);
@@ -778,7 +778,6 @@ public class LexParser extends Parser {
 	public static class R_booleanContext extends ParserRuleContext {
 		public TerminalNode AND() { return getToken(LexParser.AND, 0); }
 		public TerminalNode OR() { return getToken(LexParser.OR, 0); }
-		public TerminalNode NOT() { return getToken(LexParser.NOT, 0); }
 		public R_booleanContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -807,7 +806,7 @@ public class LexParser extends Parser {
 			{
 			setState(90);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 14336L) != 0)) ) {
+			if ( !(_la==AND || _la==OR) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -1241,7 +1240,7 @@ public class LexParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u0011v\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001\u0012v\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
@@ -1260,8 +1259,8 @@ public class LexParser extends Parser {
 		"\u0001\u0010\u0001\u0010\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011"+
 		"\u0001\u0012\u0001\u0012\u0001\u0013\u0001\u0013\u0001\u0013\u0000\u0000"+
 		"\u0014\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018"+
-		"\u001a\u001c\u001e \"$&\u0000\u0003\u0001\u0000\u000f\u0010\u0001\u0000"+
-		"\u0003\t\u0001\u0000\u000b\rk\u0000(\u0001\u0000\u0000\u0000\u0002+\u0001"+
+		"\u001a\u001c\u001e \"$&\u0000\u0003\u0001\u0000\u0010\u0011\u0001\u0000"+
+		"\u0003\t\u0001\u0000\u000b\fk\u0000(\u0001\u0000\u0000\u0000\u0002+\u0001"+
 		"\u0000\u0000\u0000\u00049\u0001\u0000\u0000\u0000\u0006>\u0001\u0000\u0000"+
 		"\u0000\bB\u0001\u0000\u0000\u0000\nF\u0001\u0000\u0000\u0000\fH\u0001"+
 		"\u0000\u0000\u0000\u000eN\u0001\u0000\u0000\u0000\u0010R\u0001\u0000\u0000"+
@@ -1298,9 +1297,9 @@ public class LexParser extends Parser {
 		"\u0000\u0000de\u0001\u0000\u0000\u0000e\u001b\u0001\u0000\u0000\u0000"+
 		"fg\u0003&\u0013\u0000g\u001d\u0001\u0000\u0000\u0000hi\u0003\u0012\t\u0000"+
 		"ij\u0003 \u0010\u0000j\u001f\u0001\u0000\u0000\u0000kl\u0007\u0000\u0000"+
-		"\u0000l!\u0001\u0000\u0000\u0000mn\u0003$\u0012\u0000no\u0005\u000e\u0000"+
+		"\u0000l!\u0001\u0000\u0000\u0000mn\u0003$\u0012\u0000no\u0005\u000f\u0000"+
 		"\u0000op\u0003&\u0013\u0000p#\u0001\u0000\u0000\u0000qr\u0003&\u0013\u0000"+
-		"r%\u0001\u0000\u0000\u0000st\u0005\u0010\u0000\u0000t\'\u0001\u0000\u0000"+
+		"r%\u0001\u0000\u0000\u0000st\u0005\u0011\u0000\u0000t\'\u0001\u0000\u0000"+
 		"\u0000\n19>FJNRX_d";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());

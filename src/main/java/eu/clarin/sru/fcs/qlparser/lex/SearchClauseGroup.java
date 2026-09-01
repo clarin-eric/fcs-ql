@@ -24,6 +24,13 @@ import java.util.Arrays;
 public class SearchClauseGroup extends QueryNode {
     private final RBoolean r_boolean;
 
+    /**
+     * Constructor.
+     * 
+     * @param leftChild  the left child (search clause or group).
+     * @param r_boolean  the boolean
+     * @param rightChild the right child (search clause or group).
+     */
     SearchClauseGroup(QueryNode leftChild, RBoolean r_boolean, QueryNode rightChild) {
         super(QueryNodeType.SEARCH_CLAUSE_GROUP, Arrays.asList(leftChild, rightChild));
         this.r_boolean = r_boolean;
@@ -48,9 +55,9 @@ public class SearchClauseGroup extends QueryNode {
     }
 
     /**
-     * Get the right child (search clause or group).
+     * Get the boolean.
      *
-     * @return the right child (search clause or group)
+     * @return the boolean
      */
     public RBoolean getBoolean() {
         return r_boolean;

@@ -240,8 +240,6 @@ public class QueryParser extends AbstractQueryParser<QueryNode, QueryNodeType, Q
                 stack.push(RBoolean.AND);
             } else if (b_ctx.OR() != null) {
                 stack.push(RBoolean.OR);
-            } else if (b_ctx.NOT() != null) {
-                stack.push(RBoolean.NOT);
             } else {
                 throw new ExpressionTreeBuilderException("invalid boolean for boolean_modified: " + b_ctx.getText());
             }

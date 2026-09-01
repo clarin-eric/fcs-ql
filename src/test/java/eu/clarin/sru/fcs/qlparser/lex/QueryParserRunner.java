@@ -28,6 +28,22 @@ public class QueryParserRunner {
 
     public static void main(String[] args) {
         String line = "test is /bad=worse apple or (\"not\" and lemma = hi)";
+
+        // test any (as index (or relation), just not a keyword)
+        line = "any = \"Apfel\"";
+        line = "any any \"Apfel\"";
+        line = "any == \"Apfel\" or pos = NOUN";
+
+        // expected to fail
+        // line = "a not b";
+        // line = "\"a\" not \"b\"";
+        // line = "any == \"Apfel\" not NOUN";
+        // line = "any == \"Apfel\" not pos = NOUN";
+
+        // however, this works
+        // line = "a and b";
+        // line = "\"a\" and \"b\"";
+
         try {
             logger.info("PARSING QUERY: >>>{}<<<", line);
             QueryParser parser = new QueryParser();

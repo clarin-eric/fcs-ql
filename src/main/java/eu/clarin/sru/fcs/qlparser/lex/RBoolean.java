@@ -27,10 +27,6 @@ public enum RBoolean {
     /**
      * logical "or"
      */
-    OR,
-    /**
-     * logical "and not"
-     */
-    NOT
+    OR
 
 } // enum Boolean
