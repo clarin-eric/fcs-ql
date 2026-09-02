@@ -1,5 +1,15 @@
 # Changelog
 
+# [3.1.0](https://github.com/clarin-eric/fcs-simple-endpoint/releases/tag/FCS-QL-3.1.0) - 2026-09-02
+
+- Changes:
+  - Add `PROX` to Lex Lexer grammar, remove `NOT` from Lex Parser grammer
+  - Update LexCQL parser for LexFCS 1.0 (remove `NOT` boolean operator)
+
+- Dependencies:
+  - Bump `org.slf4j` to `2.0.18`
+  - Bump all maven plugin dependencies (pin in `<pluginManagement/>`)
+
 # [3.0.0](https://github.com/clarin-eric/fcs-simple-endpoint/releases/tag/FCS-QL-3.0.0) - 2025-11-17
 
 - Changes:
