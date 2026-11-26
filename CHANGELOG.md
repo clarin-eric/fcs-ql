@@ -1,5 +1,10 @@
 # Changelog
 
+# [3.1.1](https://github.com/clarin-eric/fcs-simple-endpoint/releases/tag/FCS-QL-3.1.1) - 2026-11-26
+
+- Dependencies:
+  - Bump `org.slf4j` to `2.0.20`
+
 # [3.1.0](https://github.com/clarin-eric/fcs-simple-endpoint/releases/tag/FCS-QL-3.1.0) - 2026-09-02
 
 - Changes:
